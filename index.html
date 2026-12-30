@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 16th Birthday!</title>
+
+    <!-- Ikon kecil di Tab Browser (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='34' width='44' height='22' rx='4' fill='%23ff758c'/><rect x='18' y='18' width='4' height='12' rx='2' fill='%237f53ac'/><rect x='30' y='14' width='4' height='16' rx='2' fill='%23647dee'/><rect x='42' y='18' width='4' height='12' rx='2' fill='%237f53ac'/><circle cx='20' cy='14' r='3' fill='%23ff9f1c'/><circle cx='32' cy='10' r='3' fill='%23ff9f1c'/><circle cx='44' cy='14' r='3' fill='%23ff9f1c'/></svg>">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Pacifico&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a18cd1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 490px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .music-toggle {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: #fff0f5;
+            color: #ff4e8a;
+            border: 1px solid #ffc2d6;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .music-toggle.show {
+            display: inline-flex;
+        }
+
+        .music-toggle:hover {
+            background: #ffe0eb;
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px) rotate(-2deg); }
+            40% { transform: translateX(10px) rotate(2deg); }
+            60% { transform: translateX(-8px) rotate(-1deg); }
+            80% { transform: translateX(8px) rotate(1deg); }
+        }
+
+        .icon-cake {
+            display: block;
+            width: 75px;
+            height: 75px;
+            margin: 8px auto 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #ff758c, #ff7eb3);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.3rem;
+            color: #ff4e8a;
+        }
+
+        .age-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff4e8a, #7f53ac);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin: 5px 0;
+        }
+
+        .message {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .name {
+            color: #7f53ac;
+            font-weight: 800;
+        }
+
+        #teaseText {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ff4e8a;
+            min-height: 22px;
+            margin-bottom: 15px;
+        }
+
+        .btn-area {
+            height: 60px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #7f53ac, #647dee);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(100, 125, 238, 0.4);
+            transition: transform 0.15s ease, top 0.2s ease, left 0.2s ease;
+            z-index: 20;
+        }
+
+        .btn.running {
+            position: fixed;
+        }
+
+        .wish-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: #fff0f5;
+            border-radius: 15px;
+            border-left: 5px solid #ff4e8a;
+            display: none;
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: left;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wish-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            color: #ff4e8a;
+            font-weight: 800;
+        }
+
+        .sender {
+            margin-top: 12px;
+            text-align: right;
+            font-weight: 600;
+            color: #7f53ac;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="container" id="card">
+        <button class="music-toggle" id="musicBtn" type="button" onclick="toggleMusic()">
+            <span id="musicLabel">Musik: ON</span>
+        </button>
+
+        <!-- Ikon Kue Ulang Tahun SVG -->
+        <svg class="icon-cake" width="75" height="75" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="34" width="44" height="22" rx="4" fill="#ff758c"/>
+            <path d="M10 38C14 42 18 34 22 38C26 42 30 34 34 38C38 42 42 34 46 38C50 42 52 38 54 38V34C54 31.8 52.2 30 50 30H14C11.8 30 10 31.8 10 34V38Z" fill="#ffd166"/>
+            <rect x="18" y="18" width="4" height="12" rx="2" fill="#7f53ac"/>
+            <rect x="30" y="14" width="4" height="16" rx="2" fill="#647dee"/>
+            <rect x="42" y="18" width="4" height="12" rx="2" fill="#7f53ac"/>
+            <circle cx="20" cy="14" r="3" fill="#ff9f1c"/>
+            <circle cx="32" cy="10" r="3" fill="#ff9f1c"/>
+            <circle cx="44" cy="14" r="3" fill="#ff9f1c"/>
+            <rect x="6" y="54" width="52" height="4" rx="2" fill="#555"/>
+        </svg>
+
+        <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+            SWEET SIXTEEN
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+        </div>
+
+        <h1>Happy Birthday!</h1>
+        <div class="age-number">16</div>
+        
+        <p class="message">
+            Selamat ulang tahun yang ke-16, <span class="name">[Nama Dia]</span>!
+            Kirain kadonya gampang diambil? Coba kejar dulu ya sebelum tiup lilin.
+        </p>
+
+        <div id="teaseText">Arahkan kursor atau klik tombol di bawah buat buka kadonya!</div>
+
+        <div class="btn-area" id="btnArea">
+            <button class="btn" id="runawayBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                Buka Kado
+            </button>
+        </div>
+
+        <div class="wish-box" id="wishBox">
+            <div class="wish-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff4e8a" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                Akhirnya ketangkep juga!
+            </div>
+            "Buat <span class="name">Apriyanii (apri)</span>, selamat masuk chapter 16! Semoga tahun ini penuh kabar baik, teman-teman yang bikin pulang selalu ringan, nilai/target aman, dan hal-hal kecil yang bikin kamu senyum tiap hari. Jangan kebanyakan begadang ya."
+            <div class="sender">— Dari Rafa(ica)</div>
+        </div>
+    </div>
+
+    <audio id="finalAudio" loop preload="auto">
+        <!-- <source src="lagu-ultah.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <script>
+        // --- Audio Engine (Web Audio API) ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimer = null;
+        let noteIndex = 0;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Efek suara lucu (boing/wush) saat tombol kabur
+        function playDodgeSound(step) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                // Suara "boing" naik-turun
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const baseFreq = 260 + step * 55;
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 0.08);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.7, now + 0.19);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.22);
+
+                // Tambahan "pop" kecil di akhir
+                const popOsc = ctx.createOscillator();
+                const popGain = ctx.createGain();
+                popOsc.type = 'triangle';
+                popOsc.frequency.setValueAtTime(620, now + 0.14);
+                popOsc.frequency.exponentialRampToValueAtTime(220, now + 0.23);
+                popGain.gain.setValueAtTime(0.08, now + 0.14);
+                popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                popOsc.connect(popGain);
+                popGain.connect(ctx.destination);
+                popOsc.start(now + 0.14);
+                popOsc.stop(now + 0.25);
+            } catch (_) {
+                // Abaikan jika browser memblokir audio sebelum interaksi
+            }
+        }
+
+        // Melodi Happy Birthday saat tombol terakhir diklik
+        const melody = [
+            [392.00, 0.35], [392.00, 0.35], [440.00, 0.7], [392.00, 0.7], [523.25, 0.7], [493.88, 1.2],
+            [392.00, 0.35], [392.00, 0.35], [440.00, 0.7], [392.00, 0.7], [587.33, 0.7], [523.25, 1.2],
+            [392.00, 0.35], [392.00, 0.35], [783.99, 0.7], [659.25, 0.7], [523.25, 0.7], [493.88, 0.7], [440.00, 1.2],
+            [698.46, 0.35], [698.46, 0.35], [659.25, 0.7], [523.25, 0.7], [587.33, 0.7], [523.25, 1.4]
+        ];
+
+        function playTone(freq, duration) {
+            const ctx = getAudioContext();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+
+            const now = ctx.currentTime;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            const [freq, dur] = melody[noteIndex % melody.length];
+            playTone(freq, dur);
+            noteIndex++;
+            musicTimer = setTimeout(scheduleNextNote, dur * 1000);
+        }
+
+        function startFinalMusic() {
+            const audioEl = document.getElementById('finalAudio');
+            const hasMp3Source = audioEl && audioEl.querySelector('source');
+
+            if (hasMp3Source) {
+                audioEl.play().then(() => {
+                    isMusicPlaying = true;
+                    document.getElementById('musicLabel').textContent = 'Musik: ON';
+                }).catch(() => {
+                    isMusicPlaying = true;
+                    noteIndex = 0;
+                    document.getElementById('musicLabel').textContent = 'Musik: ON';
+                    scheduleNextNote();
+                });
+                return;
+            }
+
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            noteIndex = 0;
+            document.getElementById('musicLabel').textContent = 'Musik: ON';
+            scheduleNextNote();
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            clearTimeout(musicTimer);
+            const audioEl = document.getElementById('finalAudio');
+            if (audioEl) audioEl.pause();
+            document.getElementById('musicLabel').textContent = 'Musik: OFF';
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startFinalMusic();
+            }
+        }
+
+        // --- Tombol Jail Personal ---
+        const btn = document.getElementById('runawayBtn');
+        const teaseText = document.getElementById('teaseText');
+        const wishBox = document.getElementById('wishBox');
+        const card = document.getElementById('card');
+        const musicBtn = document.getElementById('musicBtn');
+
+        let dodgeCount = 0;
+        const maxDodges = 5;
+
+        const teaseMessages = [
+            "Boing! Refleks umur 16 masih pemanasan ya?",
+            "Wush! Belum dapet, geser lagi dong.",
+            "Yah, kelewatan. Masa mau nyerah di kado sendiri?",
+            "Satu langkah lagi—awas kepencet udara.",
+            "Oke nyerah, ini beneran diam. Silakan klik!"
+        ];
+
+        function moveButton() {
+            if (dodgeCount < maxDodges) {
+                btn.classList.add('running');
+
+                const padding = 20;
+                const maxX = window.innerWidth - btn.offsetWidth - padding;
+                const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+                const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+
+                playDodgeSound(dodgeCount);
+                teaseText.innerText = teaseMessages[dodgeCount];
+                dodgeCount++;
+            }
+        }
+
+        btn.addEventListener('mouseover', moveButton);
+
+        btn.addEventListener('click', (e) => {
+            if (dodgeCount < maxDodges) {
+                e.preventDefault();
+                moveButton();
+            } else {
+                btn.style.display = 'none';
+                document.getElementById('btnArea').style.display = 'none';
+                teaseText.style.display = 'none';
+                wishBox.style.display = 'block';
+                musicBtn.classList.add('show');
+
+                card.classList.add('shake');
+                launchConfetti(150);
+                startFinalMusic();
+            }
+        });
+
+        // --- Confetti ---
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confettiPieces = [];
+        const colors = ['#ff4e8a', '#ff758c', '#7f53ac', '#647dee', '#ffd166', '#06d6a0'];
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 9 + 4;
+                this.speedY = Math.random() * 4 + 2;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 8 - 4;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+                ctx.restore();
+            }
+        }
+
+        function launchConfetti(amount) {
+            for (let i = 0; i < amount; i++) {
+                confettiPieces.push(new Confetti());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        launchConfetti(40);
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
